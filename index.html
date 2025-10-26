@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chart Generator - 차트 생성기</title>
-  <meta name="description" content="데이터를 입력하고 아름다운 차트를 만들어보세요">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
-  
+  <title>Chart Generator Pro</title>
   <style>
     * {
       margin: 0;
@@ -14,534 +11,428 @@
       box-sizing: border-box;
     }
 
-    :root {
-      --primary: #667eea;
-      --secondary: #764ba2;
-      --success: #10b981;
-      --danger: #ef4444;
-      --warning: #f59e0b;
-      --info: #3b82f6;
-      --dark: #1a1a2e;
-      --light: #f8f9fa;
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-      --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
-    }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       min-height: 100vh;
-      padding: 1.5rem;
-      color: var(--dark);
+      padding: 20px;
     }
 
-    .container {
-      max-width: 1400px;
+    .app-container {
+      max-width: 1600px;
       margin: 0 auto;
     }
 
-    /* ========== 헤더 ========== */
-    header {
+    /* ===== 헤더 ===== */
+    .app-header {
       text-align: center;
       color: white;
-      margin-bottom: 2rem;
-      animation: fadeInDown 0.6s ease-out;
+      margin-bottom: 30px;
     }
 
-    header h1 {
+    .app-header h1 {
       font-size: 2.5rem;
-      margin-bottom: 0.3rem;
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
       font-weight: 700;
+      margin-bottom: 10px;
     }
 
-    header p {
-      font-size: 1.1rem;
-      opacity: 0.95;
-      font-weight: 400;
-    }
-
-    /* ========== 메인 컨테이너 ========== */
-    .main-container {
+    /* ===== 메인 카드 ===== */
+    .main-card {
       background: white;
-      border-radius: 24px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      border-radius: 20px;
       overflow: hidden;
-      animation: fadeInUp 0.6s ease-out 0.2s both;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
     }
 
-    /* ========== 컨트롤 바 ========== */
-    .control-bar {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      padding: 1.5rem 2rem;
+    /* ===== 툴바 ===== */
+    .toolbar {
+      background: #f8f9fa;
+      padding: 20px 30px;
+      border-bottom: 2px solid #e9ecef;
       display: flex;
+      gap: 20px;
       align-items: center;
-      gap: 2rem;
       flex-wrap: wrap;
-      border-bottom: 3px solid rgba(255, 255, 255, 0.2);
     }
 
-    .control-group {
+    .toolbar-group {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 10px;
     }
 
-    .control-group label {
-      color: white;
+    .toolbar-group label {
       font-weight: 600;
-      font-size: 0.95rem;
-      white-space: nowrap;
+      color: #495057;
+      font-size: 14px;
     }
 
-    .control-group input[type="text"] {
-      padding: 0.6rem 1rem;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      background: rgba(255, 255, 255, 0.95);
-      min-width: 200px;
-      transition: all 0.3s;
-    }
-
-    .control-group input[type="text"]:focus {
-      outline: none;
-      border-color: white;
-      background: white;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    }
-
-    .chart-type-selector {
-      display: flex;
-      gap: 0.5rem;
-      background: rgba(255, 255, 255, 0.15);
-      padding: 0.4rem;
-      border-radius: 12px;
-      backdrop-filter: blur(10px);
-    }
-
-    .chart-type-btn {
-      padding: 0.6rem 1.2rem;
-      border: none;
+    .toolbar input[type="text"] {
+      padding: 10px 15px;
+      border: 2px solid #dee2e6;
       border-radius: 8px;
-      background: transparent;
-      color: white;
-      cursor: pointer;
-      transition: all 0.3s;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 14px;
+      min-width: 200px;
+    }
+
+    .toolbar input[type="text"]:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .chart-type-btns {
       display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .chart-type-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .chart-type-btn.active {
+      gap: 5px;
       background: white;
-      color: var(--primary);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      padding: 5px;
+      border-radius: 10px;
+      border: 2px solid #dee2e6;
     }
 
-    .theme-selector {
+    .chart-type-btns button {
+      padding: 8px 16px;
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      color: #6c757d;
+      transition: all 0.2s;
+    }
+
+    .chart-type-btns button:hover {
+      background: #f8f9fa;
+    }
+
+    .chart-type-btns button.active {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    .theme-btns {
       display: flex;
-      gap: 0.4rem;
+      gap: 8px;
     }
 
     .theme-btn {
-      width: 32px;
-      height: 32px;
-      border: 2px solid rgba(255, 255, 255, 0.4);
+      width: 36px;
+      height: 36px;
+      border: 3px solid #dee2e6;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.3s;
-      position: relative;
+      transition: all 0.2s;
     }
 
     .theme-btn:hover {
       transform: scale(1.1);
-      border-color: white;
     }
 
     .theme-btn.active {
-      border-color: white;
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+      border-color: #667eea;
+      box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
     }
 
-    .theme-btn.active::after {
-      content: '✓';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      color: white;
-      font-weight: bold;
-      font-size: 0.9rem;
-    }
-
-    /* 테마 색상 */
-    .theme-btn[data-theme="default"] { background: linear-gradient(135deg, #667eea, #764ba2); }
-    .theme-btn[data-theme="pastel"] { background: linear-gradient(135deg, #ffd6e0, #c1fba4); }
-    .theme-btn[data-theme="vibrant"] { background: linear-gradient(135deg, #ff006e, #ffbe0b); }
-    .theme-btn[data-theme="cool"] { background: linear-gradient(135deg, #4361ee, #4cc9f0); }
-    .theme-btn[data-theme="warm"] { background: linear-gradient(135deg, #ff9e00, #ff3d00); }
-    .theme-btn[data-theme="monochrome"] { background: linear-gradient(135deg, #1a1a1a, #999999); }
-
-    .action-buttons {
-      display: flex;
-      gap: 0.5rem;
+    .action-btns {
       margin-left: auto;
+      display: flex;
+      gap: 10px;
     }
 
     .btn {
-      padding: 0.7rem 1.3rem;
+      padding: 10px 20px;
       border: none;
-      border-radius: 10px;
-      font-size: 0.9rem;
+      border-radius: 8px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      white-space: nowrap;
+      transition: all 0.2s;
+      font-size: 14px;
     }
 
-    .btn-white {
-      background: white;
-      color: var(--primary);
-    }
-
-    .btn-white:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-    }
-
-    .btn-outline {
-      background: transparent;
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea, #764ba2);
       color: white;
-      border: 2px solid rgba(255, 255, 255, 0.5);
     }
 
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.2);
-      border-color: white;
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
     }
 
-    /* ========== 탭 네비게이션 ========== */
-    .tab-navigation {
+    .btn-secondary {
+      background: #e9ecef;
+      color: #495057;
+    }
+
+    .btn-secondary:hover {
+      background: #dee2e6;
+    }
+
+    /* ===== 탭 네비게이션 ===== */
+    .tabs {
       display: flex;
       background: #f8f9fa;
-      border-bottom: 2px solid #e9ecef;
+      border-bottom: 3px solid #e9ecef;
     }
 
-    .tab-btn {
+    .tab {
       flex: 1;
-      padding: 1.2rem 2rem;
+      padding: 18px;
       border: none;
       background: transparent;
-      color: #666;
-      font-size: 1.05rem;
+      font-size: 16px;
       font-weight: 600;
+      color: #6c757d;
       cursor: pointer;
-      transition: all 0.3s;
+      transition: all 0.2s;
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
     }
 
-    .tab-btn:hover {
+    .tab:hover {
       background: rgba(102, 126, 234, 0.05);
-      color: var(--primary);
+      color: #667eea;
     }
 
-    .tab-btn.active {
+    .tab.active {
       background: white;
-      color: var(--primary);
+      color: #667eea;
     }
 
-    .tab-btn.active::after {
+    .tab.active::after {
       content: '';
       position: absolute;
-      bottom: -2px;
+      bottom: -3px;
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      background: linear-gradient(90deg, #667eea, #764ba2);
     }
 
-    /* ========== 탭 컨텐츠 ========== */
+    /* ===== 탭 컨텐츠 ===== */
     .tab-content {
       display: none;
-      padding: 2rem;
+      padding: 30px;
       min-height: 600px;
     }
 
     .tab-content.active {
       display: block;
-      animation: fadeIn 0.4s ease-out;
     }
 
-    /* ========== 데이터 입력 탭 ========== */
-    .data-input-container {
-      max-width: 900px;
+    /* ===== 데이터 입력 화면 ===== */
+    .data-section {
+      max-width: 1000px;
       margin: 0 auto;
     }
 
-    .template-section {
-      margin-bottom: 2rem;
-      padding: 1.5rem;
+    .templates {
+      margin-bottom: 30px;
+      padding: 25px;
       background: #f8f9fa;
-      border-radius: 16px;
+      border-radius: 15px;
     }
 
-    .template-section h3 {
-      font-size: 1.1rem;
-      margin-bottom: 1rem;
-      color: var(--dark);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+    .templates h3 {
+      margin-bottom: 15px;
+      color: #495057;
+      font-size: 18px;
     }
 
     .template-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
     }
 
     .template-card {
-      padding: 1.2rem;
-      border: 2px solid #e0e0e0;
-      border-radius: 12px;
+      padding: 20px;
       background: white;
+      border: 2px solid #e9ecef;
+      border-radius: 12px;
       cursor: pointer;
-      transition: all 0.3s;
+      transition: all 0.2s;
       text-align: center;
     }
 
     .template-card:hover {
-      border-color: var(--primary);
+      border-color: #667eea;
       transform: translateY(-3px);
-      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.15);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.15);
     }
 
     .template-card .icon {
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
     }
 
     .template-card strong {
       display: block;
-      margin-bottom: 0.3rem;
-      color: var(--dark);
-      font-size: 1rem;
+      margin-bottom: 5px;
+      color: #212529;
+      font-size: 15px;
     }
 
     .template-card small {
-      color: #666;
-      font-size: 0.85rem;
+      color: #6c757d;
+      font-size: 13px;
     }
 
-    .data-table-section {
+    .data-table-container {
       background: white;
       border: 2px solid #e9ecef;
-      border-radius: 16px;
+      border-radius: 15px;
       overflow: hidden;
     }
 
     .data-table-header {
       background: linear-gradient(135deg, #667eea, #764ba2);
       color: white;
-      padding: 1rem 1.5rem;
+      padding: 15px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .data-table-header h3 {
-      font-size: 1.1rem;
-      font-weight: 600;
+    .data-table-body {
+      padding: 20px;
     }
 
-    .data-table {
-      padding: 1.5rem;
-    }
-
-    .data-table-scroll {
-      max-height: 400px;
+    .data-rows {
+      max-height: 450px;
       overflow-y: auto;
-      margin-bottom: 1rem;
+      margin-bottom: 15px;
     }
 
     .data-row {
       display: grid;
-      grid-template-columns: 1fr 120px 60px 50px;
-      gap: 0.8rem;
-      margin-bottom: 0.8rem;
-      align-items: center;
-      padding: 0.8rem;
+      grid-template-columns: 2fr 1fr 60px 50px;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 12px;
       background: #f8f9fa;
       border-radius: 10px;
-      transition: all 0.3s;
-    }
-
-    .data-row:hover {
-      background: #e9ecef;
-      transform: translateX(5px);
+      align-items: center;
     }
 
     .data-row input[type="text"],
     .data-row input[type="number"] {
-      padding: 0.7rem 1rem;
+      padding: 10px 12px;
       border: 2px solid #dee2e6;
       border-radius: 8px;
-      font-size: 0.95rem;
-      transition: all 0.3s;
-      background: white;
+      font-size: 14px;
     }
 
     .data-row input:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      border-color: #667eea;
     }
 
-    .data-row .color-input {
+    .data-row input[type="color"] {
       width: 50px;
       height: 42px;
       border: 2px solid #dee2e6;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.3s;
-    }
-
-    .data-row .color-input:hover {
-      transform: scale(1.1);
-      border-color: var(--primary);
     }
 
     .remove-btn {
-      background: var(--danger);
-      color: white;
-      border: none;
       width: 40px;
       height: 40px;
+      background: #dc3545;
+      color: white;
+      border: none;
       border-radius: 8px;
+      font-size: 20px;
       cursor: pointer;
-      font-size: 1.3rem;
-      transition: all 0.3s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      transition: all 0.2s;
     }
 
     .remove-btn:hover {
-      background: #dc2626;
+      background: #c82333;
       transform: scale(1.1);
     }
 
-    .add-data-btn {
+    .add-row-btn {
       width: 100%;
-      padding: 1rem;
-      background: var(--success);
+      padding: 15px;
+      background: #28a745;
       color: white;
       border: none;
       border-radius: 10px;
-      font-size: 1rem;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
+      transition: all 0.2s;
     }
 
-    .add-data-btn:hover {
-      background: #059669;
+    .add-row-btn:hover {
+      background: #218838;
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
     }
 
-    /* ========== 차트 보기 탭 ========== */
-    .chart-view-container {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
+    /* ===== 차트 화면 ===== */
+    .chart-section {
+      max-width: 1400px;
+      margin: 0 auto;
     }
 
     .chart-title {
       text-align: center;
-      font-size: 1.8rem;
+      font-size: 2rem;
       font-weight: 700;
-      color: var(--dark);
-      margin-bottom: 2rem;
+      color: #212529;
+      margin-bottom: 30px;
     }
 
-    .chart-wrapper {
-      flex: 1;
-      min-height: 500px;
-      position: relative;
+    .chart-container {
       background: #fafbfc;
-      border-radius: 16px;
-      padding: 2rem;
       border: 2px solid #e9ecef;
+      border-radius: 15px;
+      padding: 30px;
+      min-height: 550px;
+      margin-bottom: 25px;
     }
 
-    #chartCanvas {
-      width: 100% !important;
-      height: 100% !important;
-    }
-
-    .chart-stats {
+    .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-      margin-top: 2rem;
+      gap: 15px;
     }
 
     .stat-card {
       background: linear-gradient(135deg, #667eea, #764ba2);
       color: white;
-      padding: 1.5rem;
+      padding: 25px;
       border-radius: 12px;
       text-align: center;
     }
 
     .stat-card .label {
-      font-size: 0.9rem;
+      font-size: 14px;
       opacity: 0.9;
-      margin-bottom: 0.5rem;
+      margin-bottom: 8px;
     }
 
     .stat-card .value {
-      font-size: 1.8rem;
+      font-size: 2rem;
       font-weight: 700;
     }
 
-    /* ========== 토스트 알림 ========== */
+    /* ===== 토스트 ===== */
     .toast {
       position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      background: var(--success);
+      bottom: 30px;
+      right: 30px;
+      background: #28a745;
       color: white;
-      padding: 1rem 1.5rem;
-      border-radius: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      font-weight: 600;
       opacity: 0;
       transform: translateY(100px);
-      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-      z-index: 1000;
-      font-weight: 600;
+      transition: all 0.3s;
+      z-index: 9999;
     }
 
     .toast.show {
@@ -549,198 +440,99 @@
       transform: translateY(0);
     }
 
-    .toast .icon {
-      font-size: 1.5rem;
-    }
-
-    /* ========== 애니메이션 ========== */
-    @keyframes fadeInDown {
-      from {
-        opacity: 0;
-        transform: translateY(-30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
-    /* ========== 스크롤바 ========== */
-    .data-table-scroll::-webkit-scrollbar {
+    /* ===== 스크롤바 ===== */
+    .data-rows::-webkit-scrollbar {
       width: 8px;
     }
 
-    .data-table-scroll::-webkit-scrollbar-track {
+    .data-rows::-webkit-scrollbar-track {
       background: #f1f3f5;
       border-radius: 10px;
     }
 
-    .data-table-scroll::-webkit-scrollbar-thumb {
-      background: var(--primary);
+    .data-rows::-webkit-scrollbar-thumb {
+      background: #667eea;
       border-radius: 10px;
     }
 
-    .data-table-scroll::-webkit-scrollbar-thumb:hover {
-      background: var(--secondary);
-    }
-
-    /* ========== 반응형 ========== */
-    @media (max-width: 1024px) {
-      .control-bar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 1rem;
-      }
-
-      .control-group {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .control-group input[type="text"] {
-        width: 100%;
-      }
-
-      .action-buttons {
-        margin-left: 0;
-        flex-wrap: wrap;
-      }
-    }
-
+    /* ===== 반응형 ===== */
     @media (max-width: 768px) {
-      body {
-        padding: 1rem;
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
       }
 
-      header h1 {
-        font-size: 2rem;
-      }
-
-      .control-bar {
-        padding: 1rem;
-      }
-
-      .tab-btn {
-        padding: 1rem;
-        font-size: 0.95rem;
-      }
-
-      .tab-content {
-        padding: 1rem;
+      .action-btns {
+        margin-left: 0;
       }
 
       .data-row {
         grid-template-columns: 1fr;
-        gap: 0.5rem;
       }
 
-      .chart-wrapper {
-        padding: 1rem;
+      .chart-container {
+        padding: 15px;
         min-height: 400px;
-      }
-
-      .template-grid {
-        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="app-container">
     <!-- 헤더 -->
-    <header>
-      <h1>📊 Chart Generator</h1>
+    <div class="app-header">
+      <h1>📊 Chart Generator Pro</h1>
       <p>데이터를 입력하고 아름다운 차트를 만들어보세요</p>
-    </header>
+    </div>
 
-    <!-- 메인 컨테이너 -->
-    <div class="main-container">
-      <!-- 컨트롤 바 -->
-      <div class="control-bar">
-        <!-- 차트 제목 -->
-        <div class="control-group">
-          <label>📝 제목</label>
-          <input type="text" id="chartTitle" placeholder="차트 제목" value="나의 차트">
+    <!-- 메인 카드 -->
+    <div class="main-card">
+      <!-- 툴바 -->
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <label>제목</label>
+          <input type="text" id="chartTitle" value="나의 차트" placeholder="차트 제목">
         </div>
 
-        <!-- 차트 타입 -->
-        <div class="control-group">
-          <label>📊 타입</label>
-          <div class="chart-type-selector">
-            <button class="chart-type-btn active" data-type="bar">
-              <span>📊</span> 막대
-            </button>
-            <button class="chart-type-btn" data-type="line">
-              <span>📈</span> 선
-            </button>
-            <button class="chart-type-btn" data-type="pie">
-              <span>🥧</span> 원형
-            </button>
-            <button class="chart-type-btn" data-type="doughnut">
-              <span>🍩</span> 도넛
-            </button>
+        <div class="toolbar-group">
+          <label>타입</label>
+          <div class="chart-type-btns">
+            <button class="active" data-type="bar">📊 막대</button>
+            <button data-type="line">📈 선</button>
+            <button data-type="pie">🥧 원형</button>
+            <button data-type="doughnut">🍩 도넛</button>
           </div>
         </div>
 
-        <!-- 테마 -->
-        <div class="control-group">
-          <label>🎨 테마</label>
-          <div class="theme-selector">
-            <button class="theme-btn active" data-theme="default" title="기본"></button>
-            <button class="theme-btn" data-theme="pastel" title="파스텔"></button>
-            <button class="theme-btn" data-theme="vibrant" title="비비드"></button>
-            <button class="theme-btn" data-theme="cool" title="쿨톤"></button>
-            <button class="theme-btn" data-theme="warm" title="웜톤"></button>
-            <button class="theme-btn" data-theme="monochrome" title="모노톤"></button>
+        <div class="toolbar-group">
+          <label>테마</label>
+          <div class="theme-btns">
+            <div class="theme-btn active" data-theme="default" style="background: linear-gradient(135deg, #667eea, #764ba2)"></div>
+            <div class="theme-btn" data-theme="pastel" style="background: linear-gradient(135deg, #ffd6e0, #c1fba4)"></div>
+            <div class="theme-btn" data-theme="vibrant" style="background: linear-gradient(135deg, #ff006e, #ffbe0b)"></div>
+            <div class="theme-btn" data-theme="cool" style="background: linear-gradient(135deg, #4361ee, #4cc9f0)"></div>
+            <div class="theme-btn" data-theme="warm" style="background: linear-gradient(135deg, #ff9e00, #ff3d00)"></div>
+            <div class="theme-btn" data-theme="monochrome" style="background: linear-gradient(135deg, #1a1a1a, #999)"></div>
           </div>
         </div>
 
-        <!-- 액션 버튼 -->
-        <div class="action-buttons">
-          <button class="btn btn-white" onclick="downloadChart('png')">
-            <span>📥</span> PNG
-          </button>
-          <button class="btn btn-outline" onclick="resetChart()">
-            <span>🔄</span> 초기화
-          </button>
+        <div class="action-btns">
+          <button class="btn btn-primary" onclick="downloadChart()">📥 다운로드</button>
+          <button class="btn btn-secondary" onclick="resetChart()">🔄 초기화</button>
         </div>
       </div>
 
       <!-- 탭 네비게이션 -->
-      <div class="tab-navigation">
-        <button class="tab-btn active" data-tab="data">
-          <span>📝</span> 데이터 입력
-        </button>
-        <button class="tab-btn" data-tab="chart">
-          <span>📊</span> 차트 보기
-        </button>
+      <div class="tabs">
+        <button class="tab active" data-tab="data">📝 데이터 입력</button>
+        <button class="tab" data-tab="chart">📊 차트 보기</button>
       </div>
 
       <!-- 데이터 입력 탭 -->
       <div class="tab-content active" id="dataTab">
-        <div class="data-input-container">
-          <!-- 템플릿 섹션 -->
-          <div class="template-section">
+        <div class="data-section">
+          <!-- 템플릿 -->
+          <div class="templates">
             <h3>🎨 빠른 시작 템플릿</h3>
             <div class="template-grid">
               <div class="template-card" onclick="loadTemplate('sales')">
@@ -767,18 +559,16 @@
           </div>
 
           <!-- 데이터 테이블 -->
-          <div class="data-table-section">
+          <div class="data-table-container">
             <div class="data-table-header">
               <h3>📊 데이터 관리</h3>
               <span id="dataCount">5개 항목</span>
             </div>
-            <div class="data-table">
-              <div class="data-table-scroll" id="dataInputSection">
-                <!-- 동적으로 생성됨 -->
+            <div class="data-table-body">
+              <div class="data-rows" id="dataRows">
+                <!-- 동적 생성 -->
               </div>
-              <button class="add-data-btn" id="addDataBtn">
-                <span>➕</span> 데이터 추가
-              </button>
+              <button class="add-row-btn" onclick="addRow()">➕ 데이터 추가</button>
             </div>
           </div>
         </div>
@@ -786,43 +576,36 @@
 
       <!-- 차트 보기 탭 -->
       <div class="tab-content" id="chartTab">
-        <div class="chart-view-container">
-          <h2 class="chart-title" id="displayChartTitle">나의 차트</h2>
-          <div class="chart-wrapper">
-            <canvas id="chartCanvas"></canvas>
+        <div class="chart-section">
+          <h2 class="chart-title" id="displayTitle">나의 차트</h2>
+          <div class="chart-container">
+            <canvas id="myChart"></canvas>
           </div>
-          <div class="chart-stats" id="chartStats">
-            <!-- 동적으로 생성됨 -->
+          <div class="stats-grid" id="statsGrid">
+            <!-- 동적 생성 -->
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 토스트 알림 -->
-  <div class="toast" id="toast">
-    <span class="icon">✓</span>
-    <span id="toastMessage">완료되었습니다!</span>
-  </div>
+  <!-- 토스트 -->
+  <div class="toast" id="toast"></div>
 
-  <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-
   <script>
-    // ========== 전역 변수 ==========
-    let currentChart = null;
-    let chartData = [
+    let chart = null;
+    let data = [
       { label: '1월', value: 65, color: '#667eea' },
       { label: '2월', value: 59, color: '#764ba2' },
       { label: '3월', value: 80, color: '#f093fb' },
       { label: '4월', value: 81, color: '#4facfe' },
       { label: '5월', value: 56, color: '#43e97b' }
     ];
-    let currentChartType = 'bar';
-    let currentTheme = 'default';
+    let chartType = 'bar';
+    let theme = 'default';
 
-    // ========== 컬러 테마 ==========
-    const colorThemes = {
+    const themes = {
       default: ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#43e97b', '#fa709a', '#fee140', '#30cfd0'],
       pastel: ['#ffd6e0', '#ffef9f', '#c1fba4', '#a3d8f4', '#e7c6ff', '#ffd4a3', '#b4e7ce', '#ffc4d6'],
       vibrant: ['#ff006e', '#fb5607', '#ffbe0b', '#8338ec', '#3a86ff', '#06ffa5', '#ff006e', '#fb5607'],
@@ -831,7 +614,6 @@
       monochrome: ['#1a1a1a', '#333333', '#4d4d4d', '#666666', '#808080', '#999999', '#b3b3b3', '#cccccc']
     };
 
-    // ========== 템플릿 데이터 ==========
     const templates = {
       sales: {
         title: '월별 매출 현황',
@@ -855,17 +637,17 @@
         title: '주간 웹 트래픽',
         type: 'line',
         data: [
-          { label: '월요일', value: 12500, color: '#667eea' },
-          { label: '화요일', value: 15300, color: '#764ba2' },
-          { label: '수요일', value: 18200, color: '#f093fb' },
-          { label: '목요일', value: 16800, color: '#4facfe' },
-          { label: '금요일', value: 21000, color: '#43e97b' },
-          { label: '토요일', value: 25600, color: '#fa709a' },
-          { label: '일요일', value: 23400, color: '#fee140' }
+          { label: '월', value: 12500, color: '#667eea' },
+          { label: '화', value: 15300, color: '#764ba2' },
+          { label: '수', value: 18200, color: '#f093fb' },
+          { label: '목', value: 16800, color: '#4facfe' },
+          { label: '금', value: 21000, color: '#43e97b' },
+          { label: '토', value: 25600, color: '#fa709a' },
+          { label: '일', value: 23400, color: '#fee140' }
         ]
       },
       market: {
-        title: '스마트폰 시장 점유율',
+        title: '시장 점유율',
         type: 'pie',
         data: [
           { label: '삼성', value: 35, color: '#667eea' },
@@ -876,7 +658,7 @@
         ]
       },
       survey: {
-        title: '고객 만족도 조사',
+        title: '고객 만족도',
         type: 'doughnut',
         data: [
           { label: '매우 만족', value: 45, color: '#43e97b' },
@@ -888,175 +670,124 @@
       }
     };
 
-    // ========== 초기화 ==========
+    // 초기화
     function init() {
-      renderDataInputs();
+      renderRows();
       updateChart();
       updateStats();
-      setupEventListeners();
+      setupEvents();
     }
 
-    // ========== 이벤트 리스너 설정 ==========
-    function setupEventListeners() {
+    // 이벤트 설정
+    function setupEvents() {
       // 탭 전환
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const tabName = btn.dataset.tab;
-          switchTab(tabName);
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          tab.classList.add('active');
+          const tabName = tab.dataset.tab;
+          document.getElementById(tabName + 'Tab').classList.add('active');
+          if (tabName === 'chart') {
+            updateChart();
+            updateStats();
+          }
         });
       });
 
-      // 차트 타입 버튼
-      document.querySelectorAll('.chart-type-btn').forEach(btn => {
+      // 차트 타입
+      document.querySelectorAll('.chart-type-btns button').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.chart-type-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.chart-type-btns button').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          currentChartType = btn.dataset.type;
+          chartType = btn.dataset.type;
           updateChart();
         });
       });
 
-      // 테마 버튼
+      // 테마
       document.querySelectorAll('.theme-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          currentTheme = btn.dataset.theme;
-          applyThemeColors();
+          theme = btn.dataset.theme;
+          applyTheme();
           updateChart();
         });
       });
 
-      // 데이터 추가 버튼
-      document.getElementById('addDataBtn').addEventListener('click', addDataRow);
-
-      // 차트 제목
+      // 제목
       document.getElementById('chartTitle').addEventListener('input', (e) => {
-        document.getElementById('displayChartTitle').textContent = e.target.value;
+        document.getElementById('displayTitle').textContent = e.target.value;
         updateChart();
       });
     }
 
-    // ========== 탭 전환 ==========
-    function switchTab(tabName) {
-      // 탭 버튼 활성화
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('active');
-        if (btn.dataset.tab === tabName) {
-          btn.classList.add('active');
-        }
-      });
-
-      // 탭 컨텐츠 표시
-      document.querySelectorAll('.tab-content').forEach(content => {
-        content.classList.remove('active');
-      });
-
-      if (tabName === 'data') {
-        document.getElementById('dataTab').classList.add('active');
-      } else if (tabName === 'chart') {
-        document.getElementById('chartTab').classList.add('active');
-        updateChart();
-        updateStats();
-      }
+    // 데이터 행 렌더링
+    function renderRows() {
+      const container = document.getElementById('dataRows');
+      container.innerHTML = data.map((d, i) => `
+        <div class="data-row">
+          <input type="text" value="${d.label}" onchange="updateLabel(${i}, this.value)">
+          <input type="number" value="${d.value}" onchange="updateValue(${i}, this.value)">
+          <input type="color" value="${d.color}" onchange="updateColor(${i}, this.value)">
+          <button class="remove-btn" onclick="removeRow(${i})">×</button>
+        </div>
+      `).join('');
+      document.getElementById('dataCount').textContent = `${data.length}개 항목`;
     }
 
-    // ========== 데이터 입력 렌더링 ==========
-    function renderDataInputs() {
-      const container = document.getElementById('dataInputSection');
-      container.innerHTML = '';
-
-      chartData.forEach((data, index) => {
-        const row = document.createElement('div');
-        row.className = 'data-row';
-        row.innerHTML = `
-          <input type="text" value="${data.label}" placeholder="레이블" 
-                 onchange="updateDataLabel(${index}, this.value)">
-          <input type="number" value="${data.value}" placeholder="값" 
-                 onchange="updateDataValue(${index}, this.value)">
-          <input type="color" class="color-input" value="${data.color}" 
-                 onchange="updateDataColor(${index}, this.value)">
-          <button class="remove-btn" onclick="removeDataRow(${index})">×</button>
-        `;
-        container.appendChild(row);
-      });
-
-      // 데이터 개수 업데이트
-      document.getElementById('dataCount').textContent = `${chartData.length}개 항목`;
-    }
-
-    // ========== 데이터 조작 ==========
-    function addDataRow() {
-      const colors = colorThemes[currentTheme];
-      const newColor = colors[chartData.length % colors.length];
-      chartData.push({
-        label: `항목 ${chartData.length + 1}`,
+    // 데이터 추가
+    function addRow() {
+      const colors = themes[theme];
+      data.push({
+        label: `항목 ${data.length + 1}`,
         value: Math.floor(Math.random() * 100),
-        color: newColor
+        color: colors[data.length % colors.length]
       });
-      renderDataInputs();
+      renderRows();
       updateChart();
       updateStats();
     }
 
-    function removeDataRow(index) {
-      if (chartData.length <= 1) {
-        showToast('최소 1개의 데이터가 필요합니다!', 'warning');
+    // 데이터 삭제
+    function removeRow(i) {
+      if (data.length <= 1) {
+        showToast('최소 1개 항목이 필요합니다');
         return;
       }
-      chartData.splice(index, 1);
-      renderDataInputs();
+      data.splice(i, 1);
+      renderRows();
       updateChart();
       updateStats();
     }
 
-    function updateDataLabel(index, value) {
-      chartData[index].label = value;
-      updateChart();
+    // 데이터 업데이트
+    function updateLabel(i, v) { data[i].label = v; updateChart(); }
+    function updateValue(i, v) { data[i].value = parseFloat(v) || 0; updateChart(); updateStats(); }
+    function updateColor(i, v) { data[i].color = v; updateChart(); }
+
+    // 테마 적용
+    function applyTheme() {
+      const colors = themes[theme];
+      data.forEach((d, i) => d.color = colors[i % colors.length]);
+      renderRows();
     }
 
-    function updateDataValue(index, value) {
-      chartData[index].value = parseFloat(value) || 0;
-      updateChart();
-      updateStats();
-    }
-
-    function updateDataColor(index, value) {
-      chartData[index].color = value;
-      updateChart();
-    }
-
-    // ========== 테마 적용 ==========
-    function applyThemeColors() {
-      const colors = colorThemes[currentTheme];
-      chartData.forEach((data, index) => {
-        data.color = colors[index % colors.length];
-      });
-      renderDataInputs();
-    }
-
-    // ========== 차트 업데이트 ==========
+    // 차트 업데이트
     function updateChart() {
-      const ctx = document.getElementById('chartCanvas').getContext('2d');
-      
-      if (currentChart) {
-        currentChart.destroy();
-      }
+      const ctx = document.getElementById('myChart').getContext('2d');
+      if (chart) chart.destroy();
 
-      const labels = chartData.map(d => d.label);
-      const values = chartData.map(d => d.value);
-      const colors = chartData.map(d => d.color);
-      const title = document.getElementById('chartTitle').value;
-
-      const config = {
-        type: currentChartType,
+      chart = new Chart(ctx, {
+        type: chartType,
         data: {
-          labels: labels,
+          labels: data.map(d => d.label),
           datasets: [{
-            label: title,
-            data: values,
-            backgroundColor: colors,
-            borderColor: colors.map(c => c),
+            label: document.getElementById('chartTitle').value,
+            data: data.map(d => d.value),
+            backgroundColor: data.map(d => d.color),
+            borderColor: data.map(d => d.color),
             borderWidth: 2,
             tension: 0.4
           }]
@@ -1064,196 +795,97 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          animation: {
-            duration: 800,
-            easing: 'easeInOutQuart'
-          },
           plugins: {
-            legend: {
-              display: true,
-              position: 'bottom',
-              labels: {
-                font: {
-                  size: 13,
-                  family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-                },
-                padding: 15,
-                usePointStyle: true
-              }
-            },
-            tooltip: {
-              backgroundColor: 'rgba(0, 0, 0, 0.85)',
-              padding: 12,
-              titleFont: {
-                size: 14,
-                weight: 'bold'
-              },
-              bodyFont: {
-                size: 13
-              },
-              cornerRadius: 8,
-              displayColors: true
-            }
+            legend: { display: true, position: 'bottom' }
           },
-          scales: currentChartType === 'pie' || currentChartType === 'doughnut' ? {} : {
-            y: {
-              beginAtZero: true,
-              grid: {
-                display: true,
-                color: 'rgba(0, 0, 0, 0.05)',
-                drawBorder: false
-              },
-              ticks: {
-                font: {
-                  size: 12
-                },
-                padding: 8
-              }
-            },
-            x: {
-              grid: {
-                display: false
-              },
-              ticks: {
-                font: {
-                  size: 12
-                },
-                padding: 8
-              }
-            }
+          scales: chartType === 'pie' || chartType === 'doughnut' ? {} : {
+            y: { beginAtZero: true }
           }
         }
-      };
-
-      currentChart = new Chart(ctx, config);
+      });
     }
 
-    // ========== 통계 업데이트 ==========
+    // 통계 업데이트
     function updateStats() {
-      const statsContainer = document.getElementById('chartStats');
-      const values = chartData.map(d => d.value);
+      const values = data.map(d => d.value);
       const total = values.reduce((a, b) => a + b, 0);
       const avg = (total / values.length).toFixed(1);
       const max = Math.max(...values);
       const min = Math.min(...values);
 
-      statsContainer.innerHTML = `
-        <div class="stat-card">
-          <div class="label">총합</div>
-          <div class="value">${total.toLocaleString()}</div>
-        </div>
-        <div class="stat-card">
-          <div class="label">평균</div>
-          <div class="value">${parseFloat(avg).toLocaleString()}</div>
-        </div>
-        <div class="stat-card">
-          <div class="label">최댓값</div>
-          <div class="value">${max.toLocaleString()}</div>
-        </div>
-        <div class="stat-card">
-          <div class="label">최솟값</div>
-          <div class="value">${min.toLocaleString()}</div>
-        </div>
+      document.getElementById('statsGrid').innerHTML = `
+        <div class="stat-card"><div class="label">총합</div><div class="value">${total.toLocaleString()}</div></div>
+        <div class="stat-card"><div class="label">평균</div><div class="value">${parseFloat(avg).toLocaleString()}</div></div>
+        <div class="stat-card"><div class="label">최댓값</div><div class="value">${max.toLocaleString()}</div></div>
+        <div class="stat-card"><div class="label">최솟값</div><div class="value">${min.toLocaleString()}</div></div>
       `;
     }
 
-    // ========== 템플릿 로드 ==========
-    function loadTemplate(templateName) {
-      const template = templates[templateName];
-      chartData = JSON.parse(JSON.stringify(template.data));
-      currentChartType = template.type;
+    // 템플릿 로드
+    function loadTemplate(name) {
+      const t = templates[name];
+      data = JSON.parse(JSON.stringify(t.data));
+      chartType = t.type;
+      document.getElementById('chartTitle').value = t.title;
+      document.getElementById('displayTitle').textContent = t.title;
       
-      // 차트 타입 버튼 업데이트
-      document.querySelectorAll('.chart-type-btn').forEach(btn => {
-        btn.classList.remove('active');
-        if (btn.dataset.type === template.type) btn.classList.add('active');
+      document.querySelectorAll('.chart-type-btns button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.type === t.type);
       });
 
-      // 제목 설정
-      document.getElementById('chartTitle').value = template.title;
-      document.getElementById('displayChartTitle').textContent = template.title;
-
-      renderDataInputs();
+      renderRows();
       updateChart();
       updateStats();
-      showToast(`${template.title} 템플릿이 로드되었습니다!`, 'success');
+      showToast(`${t.title} 템플릿 로드 완료!`);
     }
 
-    // ========== 차트 다운로드 ==========
-    function downloadChart(format) {
-      const canvas = document.getElementById('chartCanvas');
-      const title = document.getElementById('chartTitle').value || 'chart';
-      
-      canvas.toBlob((blob) => {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${title}.${format}`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast(`차트가 ${format.toUpperCase()}로 다운로드되었습니다!`, 'success');
-      }, `image/${format === 'jpg' ? 'jpeg' : format}`);
+    // 다운로드
+    function downloadChart() {
+      const canvas = document.getElementById('myChart');
+      const url = canvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${document.getElementById('chartTitle').value}.png`;
+      a.click();
+      showToast('차트가 다운로드되었습니다!');
     }
 
-    // ========== 초기화 ==========
+    // 초기화
     function resetChart() {
-      if (confirm('차트를 초기화하시겠습니까?')) {
-        chartData = [
-          { label: '1월', value: 65, color: '#667eea' },
-          { label: '2월', value: 59, color: '#764ba2' },
-          { label: '3월', value: 80, color: '#f093fb' },
-          { label: '4월', value: 81, color: '#4facfe' },
-          { label: '5월', value: 56, color: '#43e97b' }
-        ];
-        currentChartType = 'bar';
-        currentTheme = 'default';
-        
-        document.getElementById('chartTitle').value = '나의 차트';
-        document.getElementById('displayChartTitle').textContent = '나의 차트';
-        
-        document.querySelectorAll('.chart-type-btn').forEach(btn => {
-          btn.classList.remove('active');
-          if (btn.dataset.type === 'bar') btn.classList.add('active');
-        });
-        
-        document.querySelectorAll('.theme-btn').forEach(btn => {
-          btn.classList.remove('active');
-          if (btn.dataset.theme === 'default') btn.classList.add('active');
-        });
-        
-        renderDataInputs();
-        updateChart();
-        updateStats();
-        showToast('차트가 초기화되었습니다!', 'success');
-      }
+      if (!confirm('초기화하시겠습니까?')) return;
+      data = [
+        { label: '1월', value: 65, color: '#667eea' },
+        { label: '2월', value: 59, color: '#764ba2' },
+        { label: '3월', value: 80, color: '#f093fb' },
+        { label: '4월', value: 81, color: '#4facfe' },
+        { label: '5월', value: 56, color: '#43e97b' }
+      ];
+      chartType = 'bar';
+      theme = 'default';
+      document.getElementById('chartTitle').value = '나의 차트';
+      document.getElementById('displayTitle').textContent = '나의 차트';
+      
+      document.querySelectorAll('.chart-type-btns button').forEach((btn, i) => {
+        btn.classList.toggle('active', i === 0);
+      });
+      document.querySelectorAll('.theme-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === 0);
+      });
+
+      renderRows();
+      updateChart();
+      updateStats();
+      showToast('초기화 완료!');
     }
 
-    // ========== 토스트 알림 ==========
-    function showToast(message, type = 'success') {
+    // 토스트
+    function showToast(msg) {
       const toast = document.getElementById('toast');
-      const toastMessage = document.getElementById('toastMessage');
-      const icon = toast.querySelector('.icon');
-      
-      toastMessage.textContent = message;
-      
-      if (type === 'success') {
-        toast.style.background = '#10b981';
-        icon.textContent = '✓';
-      } else if (type === 'warning') {
-        toast.style.background = '#f59e0b';
-        icon.textContent = '⚠';
-      } else if (type === 'error') {
-        toast.style.background = '#ef4444';
-        icon.textContent = '✕';
-      }
-      
+      toast.textContent = msg;
       toast.classList.add('show');
-      setTimeout(() => {
-        toast.classList.remove('show');
-      }, 3000);
+      setTimeout(() => toast.classList.remove('show'), 3000);
     }
 
-    // ========== 초기 실행 ==========
     init();
   </script>
 </body>
